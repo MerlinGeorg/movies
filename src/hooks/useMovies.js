@@ -1,5 +1,5 @@
 // src/hooks/useMovies.js
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { fetchPopular } from "../api/tmdb";
 
 export default function useMovies() {
@@ -7,22 +7,23 @@ export default function useMovies() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  async function load() {
+  const load = useCallback(async () => {
     setLoading(true);
+    setError(null);
     try {
       const data = await fetchPopular();
       setMovies(data.results || []);
-      setError(null);
     } catch (e) {
-      setError(e.message);
+      setError(e.message || "Failed to load movies");
+      console.error("Error fetching movies:", e);
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
   useEffect(() => {
     load();
-  }, []);
+  }, [load]);
 
   return { movies, loading, error, refresh: load };
 }

@@ -10,7 +10,7 @@ const Stack = createNativeStackNavigator();
 export default function AppNavigator() {
   return (
     <NavigationContainer>
-      <Stack.Navigator>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="Discover" component={DiscoveryScreen} />
         <Stack.Screen name="Details" component={DetailsScreen} />
       </Stack.Navigator>
